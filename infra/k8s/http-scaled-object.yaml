@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: interesting-isha-88de25fa31-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-ec0eea-coll-bc8d52e008164ca2af3b31a4ddf0f237/ # e.g. /infallible-naveen-... interesting-isha-88de25fa31/
+  scaleTargetRef:
+    name: interesting-isha-88de25fa31-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: interesting-isha-88de25fa31-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

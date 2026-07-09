@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: interesting-isha-88de25fa31-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: interesting-isha-88de25fa31
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
